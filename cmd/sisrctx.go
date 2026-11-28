@@ -35,6 +35,7 @@ type SessionConfig struct {
 	*config.KbMEmuation
 	*config.Viiper
 	*config.Window
+	*config.Tray
 	*config.Steam
 
 	mtx sync.Mutex

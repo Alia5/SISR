@@ -48,6 +48,10 @@ type Window struct {
 	Show       bool   `default:"false" aliases:"w" help:"Shows window on startup; when used w/ fullscreen=true: will enable Steam Overlay; when used with fullscreen=false: will show UI; when false SISR will only show up in system tray"   env:"SISR_SHOW_WINDOW"`
 }
 
+type Tray struct {
+	Battery bool `default:"true" help:"Show the battery level of connected controllers in the tray icon (Windows) and its tooltip" env:"SISR_TRAY_BATTERY"`
+}
+
 type ControllerEmulation struct {
 	DefaultControllerType string `default:"xbox360" aliases:"ct" enum:"xbox360,dualshock4,dualsense,dualsenseedge,ns2pro" help:"Default controller type for emulation" env:"SISR_DEFAULT_CONTROLLER_TYPE"`
 
