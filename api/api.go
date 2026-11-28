@@ -7,6 +7,7 @@ import (
 	"github.com/Alia5/SISR/api/handler/quit"
 	"github.com/Alia5/SISR/api/handler/restart"
 	"github.com/Alia5/SISR/api/handler/steam"
+	"github.com/Alia5/SISR/api/handler/tray"
 	"github.com/Alia5/SISR/api/handler/ui"
 	"github.com/Alia5/SISR/api/handler/version"
 	"github.com/Alia5/SISR/api/handler/viiper"
@@ -24,4 +25,5 @@ func RegisterAPI(hAPI huma.API, c *cmd.SISRContext) {
 	ui.Register(hAPI, c)
 	config.Register(hAPI, c)
 	restart.Register(hAPI, c)
+	tray.Register(hAPI, c)
 }

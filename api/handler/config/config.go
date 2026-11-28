@@ -20,6 +20,7 @@ type Config struct {
 	KeyboardMouseEmulation *config.KbMEmuation         `json:"keyboardMouseEmulation"`
 	Viiper                 *config.Viiper              `json:"viiper"`
 	Window                 *config.Window              `json:"window"`
+	Tray                   *config.Tray                `json:"tray"`
 	Steam                  *config.Steam               `json:"steam"`
 }
 
@@ -47,6 +48,7 @@ func getConfig(c *cmd.SISRContext) func(ctx context.Context, req *struct{}) (*Co
 					Password: "REDACTED",
 				},
 				Window: c.Config.Window,
+				Tray:   c.Config.Tray,
 				Steam:  c.Config.Steam,
 			},
 		}, nil

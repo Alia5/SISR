@@ -144,6 +144,19 @@ Maximim FPS for SteamOverlay/UI (Does not affect inputs)
 - Default: `60`
 - Env var: `SISR_MAX_FPS`
 
+### Tray
+
+#### `--tray.battery [true|false]`
+
+Show the battery level of connected controllers in the tray icon (Windows only) and its tooltip  
+With multiple controllers, the tray icon shows the lowest battery level; the tooltip lists all of them
+
+- Default: `true`
+- Env var: `SISR_TRAY_BATTERY`
+
+!!! tip "Quick Settings"
+    This option can also be changed while SISR is running in the Quick Settings of the SISR UI
+
 ### Logging
 
 #### `-l`, `--log.level <LEVEL>`
