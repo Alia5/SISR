@@ -41,6 +41,10 @@ The emulated controllers (and Keyboard/Mouse) are indistinguishable from real ha
 SISR achieves this by utilizing [VIIPER](https://github.com/Alia5/VIIPER) (requires **USBIP**).  
 Unlike its predecessor [GlosSI](https://github.com/Alia5/GlosSI), it does not use the unmaintained [ViGEm](https://github.com/ViGEm/ViGEmBus) driver.
 
+> [!TIP]
+A much less clunky and more tightly integrated into Steam option, solving the same issues as SISR now exists: [Steam Input eXtended](https://six.steaminputdb.com)  
+While SISR is likely continuing to exist, I highly recommend checking out [Steam Input eXtended](https://six.steaminputdb.com) as it can do much more and adds many new features to Steam and Steam Input itself.   
+
 > [!WARNING]
 **Highly experimental work in progress.** Everything is subject to change and may or may not work.  
 Expect bugs, crashes, and missing features.
