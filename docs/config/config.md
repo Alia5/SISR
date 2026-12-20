@@ -141,6 +141,12 @@ SISR can be configured via:
     </tr>
 
     <tr>
+      <td><code>--tray.battery [true|false]</code></td>
+      <td>Show the battery level of connected controllers in the tray icon (Windows only) and its tooltip</td>
+      <td><code>true</code></td>
+    </tr>
+
+    <tr>
       <td><code>--log.level &lt;LEVEL&gt;</code></td>
       <td>Log level (<code>trace</code>, <code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>)</td>
       <td><code>info</code></td>
@@ -214,6 +220,9 @@ All values are optional.
 # Windows only: show console window
 # On other platforms this key is ignored
 console = false
+
+# Show the battery level of connected controllers in the tray icon (Windows only) and its tooltip
+"tray.battery" = true
 
 # API server address; 0 picks a random free port
 [api]

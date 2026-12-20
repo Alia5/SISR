@@ -64,6 +64,16 @@ const (
 	JoystickConnectionWireless JoystickConnectionState = C.SDL_JOYSTICK_CONNECTION_WIRELESS
 )
 
+// PowerState values report the battery states returned by PowerInfo.
+const (
+	PowerStateError     = C.SDL_POWERSTATE_ERROR
+	PowerStateUnknown   = C.SDL_POWERSTATE_UNKNOWN
+	PowerStateOnBattery = C.SDL_POWERSTATE_ON_BATTERY
+	PowerStateNoBattery = C.SDL_POWERSTATE_NO_BATTERY
+	PowerStateCharging  = C.SDL_POWERSTATE_CHARGING
+	PowerStateCharged   = C.SDL_POWERSTATE_CHARGED
+)
+
 // JoystickAxisMax and JoystickAxisMin are the largest and smallest values a joystick axis can report.
 const (
 	JoystickAxisMax = C.SDL_JOYSTICK_AXIS_MAX

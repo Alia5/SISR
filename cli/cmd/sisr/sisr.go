@@ -32,6 +32,7 @@ type SISR struct {
 	config.API                 `embed:"" prefix:"api."`
 	config.Viiper              `embed:"" prefix:"viiper."`
 	config.Window              `embed:"" prefix:"window."`
+	config.Tray                `embed:"" prefix:"tray."`
 	config.Steam               `embed:"" prefix:"steam."`
 
 	//
@@ -157,6 +158,7 @@ func (s *SISR) Run(cfg config.Global) error {
 			KbMEmuation:         &s.KbMEmuation,
 			Viiper:              &s.Viiper,
 			Window:              &s.Window,
+			Tray:                &s.Tray,
 			Steam:               &s.Steam,
 		},
 	}

@@ -70,6 +70,8 @@ components:
           $ref: "#/components/schemas/RunMisc"
         steam:
           $ref: "#/components/schemas/Steam"
+        tray:
+          $ref: "#/components/schemas/Tray"
         viiper:
           $ref: "#/components/schemas/Viiper"
         window:
@@ -81,6 +83,7 @@ components:
         - keyboardMouseEmulation
         - viiper
         - window
+        - tray
         - steam
       type: object
     ControllerEmulation:
@@ -373,6 +376,30 @@ components:
         - steam_game_id
         - steam_app_id
       type: object
+    Tray:
+      additionalProperties: false
+      properties:
+        Battery:
+          default: true
+          type: boolean
+      required:
+        - Battery
+      type: object
+    TrayBattery:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - http://127.0.0.1:6400/schemas/TrayBattery.json
+          format: uri
+          readOnly: true
+          type: string
+        enabled:
+          type: boolean
+      required:
+        - enabled
+      type: object
     VIIPERStatus:
       additionalProperties: false
       properties:
@@ -654,6 +681,23 @@ paths:
               schema:
                 $ref: "#/components/schemas/SteamAndCefStatus"
           description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+  /api/v1/tray/battery:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TrayBattery"
+        required: true
+      responses:
+        "204":
+          description: No Content
         default:
           content:
             application/problem+json:

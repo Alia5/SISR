@@ -22,6 +22,7 @@ const {
 } = $props();
 
 let allowDesktopConfig = $derived(config.controllerEmulation.AllowSteamDesktopLayout);
+let showTrayBattery = $derived(config.tray.Battery);
 </script>
 
 <FloatingCard>
@@ -34,6 +35,29 @@ let allowDesktopConfig = $derived(config.controllerEmulation.AllowSteamDesktopLa
 			</button>
 		</div>
 		<div>
+			<div class="checkbox-wrap">
+				<label for="tray-battery"> Show controller battery in tray </label>
+				<input
+					type="checkbox"
+					id="tray-battery"
+					name="tray-battery"
+					onchange={() => {
+						void client
+							.POST('/api/v1/tray/battery', {
+								body: {
+									enabled: showTrayBattery
+								}
+							})
+							.catch((e) => {
+								log.error('Failed to update tray battery setting', 'error', e);
+								toast({
+									color: 'firebrick',
+									message: 'Failed to change tray battery setting'
+								});
+							});
+					}}
+					bind:checked={showTrayBattery} />
+			</div>
 			{#if !steamStatusInfo.no_steam_mode}
 				<div class="checkbox-wrap">
 					<label for="allow-desktop-config"> Allow Desktop config </label>

@@ -24,6 +24,8 @@ type UpdateAvailableNotification struct {
 	Version string
 }
 
+const defaultTooltip = "SISR - Steam Input System Redirector"
+
 func Run(ctx context.Context, c *cmd.SISRContext, trayNotifyCh TrayNotifyCh) {
 	start, end := systray.RunWithExternalLoop(
 		func() {
@@ -38,13 +40,17 @@ func Run(ctx context.Context, c *cmd.SISRContext, trayNotifyCh TrayNotifyCh) {
 	}()
 }
 
-func onReady(ctx context.Context, c *cmd.SISRContext, trayNotifyCh TrayNotifyCh) {
+func setDefaultIcon() {
 	if runtime.GOOS == "windows" {
 		systray.SetIcon(assets.IconICO)
 	} else {
 		systray.SetIcon(assets.IconPNG)
 	}
-	systray.SetTooltip("SISR - Steam Input System Redirector")
+}
+
+func onReady(ctx context.Context, c *cmd.SISRContext, trayNotifyCh TrayNotifyCh) {
+	setDefaultIcon()
+	systray.SetTooltip(defaultTooltip)
 
 	infoStr := fmt.Sprintf("SISR - %s", meta.Version)
 	versionItem := systray.AddMenuItem(infoStr, infoStr)
@@ -94,6 +100,7 @@ func onReady(ctx context.Context, c *cmd.SISRContext, trayNotifyCh TrayNotifyCh)
 	}
 
 	go t.run(ctx)
+	go t.watchBattery(ctx)
 }
 
 type tray struct {

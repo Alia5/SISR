@@ -52,6 +52,28 @@ You can access some SISR options by right-clicking the system tray icon
 !!! tip "Tray menu"
     The tray menu is also available if you have launched SISR via Steam as described in the [Multiple Configurations / GlosSI like usage](./multi_configs.md) guide.
 
+### Controller battery level
+
+While a controller that reports its battery level (e.g. Steam Controller 2) is connected,
+the SISR tray icon shows its battery percentage instead of the SISR logo (Windows only).  
+With multiple controllers, the lowest battery level is shown.
+Hover the tray icon to see the battery level of every controller.
+
+| Icon color | Meaning |
+| --- | --- |
+| Gray | Running on battery |
+| Red | Running on battery, 20% or lower |
+| Green | Charging / charged |
+
+The battery level can be turned off in the Quick Settings of the SISR UI or with `--tray.battery=false`  
+See: [Config](../../config/config)
+
+!!! tip "Windows 11"
+    Windows 11 hides new tray icons behind the `^` arrow by default.  
+    To always see the battery level, enable SISR in
+    _Settings → Personalization → Taskbar → Other system tray icons_
+    or drag the icon from the `^` menu onto the taskbar.
+
 ### SISR UI / Overlay
 
 SISR provides a basic information and debug UI that can be accessed
