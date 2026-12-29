@@ -211,23 +211,8 @@ All values are optional.
 🐧 `$XDG_CONFIG_HOME/sisr/SISR.toml`
 
 ```toml
-# Windows only: show console window
-# On other platforms this key is ignored
-console = false
-
-# API server address; 0 picks a random free port
-[api]
-listen-address = "localhost:0"
-
-# Optional CORS origins
-cors-origins = "https://steamloopback.host,http://steamloopback.host"
-
-# VIIPER API server address
-[viiper]
-address = "localhost:3242"
-
-# VIIPER API server password
-password = ""
+# Windows only: uncomment to show the console window
+# console = true
 
 # Enable keyboard/mouse emulation.
 # Will only work if the specified VIIPER server does not run on localhost
@@ -257,6 +242,20 @@ immediate-sensor-updates = true
 
 # No-Steam mode
 no-steam = false
+
+# API server address; 0 picks a random free port
+[api]
+listen-address = "localhost:0"
+
+# Optional CORS origins
+cors-origins = "https://steamloopback.host,http://steamloopback.host"
+
+# VIIPER API server address
+[viiper]
+address = "localhost:3242"
+
+# VIIPER API server password
+password = ""
 
 # Window behavior
 [window]
