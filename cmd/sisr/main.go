@@ -8,10 +8,10 @@ import (
 	"unicode/utf8"
 
 	"github.com/alecthomas/kong"
-	kongtoml "github.com/alecthomas/kong-toml"
 	kongyaml "github.com/alecthomas/kong-yaml"
 
 	"github.com/Alia5/SISR/cli"
+	"github.com/Alia5/SISR/config"
 	"github.com/Alia5/SISR/helper"
 	"github.com/Alia5/SISR/logging"
 	"github.com/Alia5/SISR/meta"
@@ -28,7 +28,7 @@ func main() {
 		kong.UsageOnError(),
 		kong.Configuration(kong.JSON, jsonPaths...),
 		kong.Configuration(kongyaml.Loader, yamlPaths...),
-		kong.Configuration(kongtoml.Loader, tomlPaths...),
+		kong.Configuration(config.LoadTOML, tomlPaths...),
 	)
 	expandOneCharacterAliases(parser.Model, os.Args[1:])
 	ctx, err := parser.Parse(os.Args[1:])
